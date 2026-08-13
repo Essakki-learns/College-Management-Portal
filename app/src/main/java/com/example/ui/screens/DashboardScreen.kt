@@ -77,7 +77,7 @@ fun DashboardScreen(
         // Welcome Hero Banner Card (Professional Polish style)
         Card(
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(containerColor = TealLightBg),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
             shape = RoundedCornerShape(28.dp)
         ) {
             Column(
@@ -94,7 +94,7 @@ fun DashboardScreen(
                         Text(
                             text = "Welcome back,",
                             style = MaterialTheme.typography.bodyMedium.copy(
-                                color = NavyPrimary.copy(alpha = 0.8f),
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                                 fontWeight = FontWeight.Medium
                             )
                         )
@@ -102,20 +102,20 @@ fun DashboardScreen(
                         Text(
                             text = currentUser.name,
                             style = MaterialTheme.typography.headlineSmall.copy(
-                                color = NavyPrimary,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
                                 fontWeight = FontWeight.Bold
                             )
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Surface(
                             shape = RoundedCornerShape(16.dp),
-                            color = NavyPrimary.copy(alpha = 0.1f)
+                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f)
                         ) {
                             Text(
                                 text = if (currentUser.department.isNotEmpty()) "${currentUser.role.uppercase()} • ${currentUser.department}" else currentUser.role.uppercase(),
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    color = NavyPrimary,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     fontWeight = FontWeight.Bold
                                 )
                             )
@@ -124,11 +124,11 @@ fun DashboardScreen(
 
                     Surface(
                         shape = RoundedCornerShape(16.dp),
-                        color = Color.White.copy(alpha = 0.5f),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.12f),
                         modifier = Modifier.size(44.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Icon(Icons.Default.Analytics, contentDescription = null, tint = NavyPrimary)
+                            Icon(Icons.Default.Analytics, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
                         }
                     }
                 }
@@ -142,14 +142,14 @@ fun DashboardScreen(
                     Surface(
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(16.dp),
-                        color = Color.White.copy(alpha = 0.6f)
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(
                                 text = "STUDENTS",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Bold,
-                                    color = NavyPrimary.copy(alpha = 0.7f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     fontSize = 10.sp
                                 )
                             )
@@ -157,7 +157,7 @@ fun DashboardScreen(
                                 text = students.size.toString(),
                                 style = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.Bold,
-                                    color = NavyPrimary
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             )
                         }
@@ -166,14 +166,14 @@ fun DashboardScreen(
                     Surface(
                         modifier = Modifier.weight(1f),
                         shape = RoundedCornerShape(16.dp),
-                        color = Color.White.copy(alpha = 0.6f)
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
                     ) {
                         Column(modifier = Modifier.padding(12.dp)) {
                             Text(
                                 text = "FACULTY",
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Bold,
-                                    color = NavyPrimary.copy(alpha = 0.7f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     fontSize = 10.sp
                                 )
                             )
@@ -181,7 +181,7 @@ fun DashboardScreen(
                                 text = faculty.size.toString(),
                                 style = MaterialTheme.typography.titleLarge.copy(
                                     fontWeight = FontWeight.Bold,
-                                    color = NavyPrimary
+                                    color = MaterialTheme.colorScheme.onSurface
                                 )
                             )
                         }
@@ -243,7 +243,7 @@ fun DashboardScreen(
                     text = "Academic Performance",
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = NavyPrimary
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 )
 
@@ -258,9 +258,9 @@ fun DashboardScreen(
                                 .padding(24.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Icon(Icons.Default.Grading, contentDescription = null, tint = Color.Gray, modifier = Modifier.size(36.dp))
+                            Icon(Icons.Default.Grading, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(36.dp))
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text("No enrollment records found for your account.", style = MaterialTheme.typography.bodyMedium, color = Color.Gray)
+                            Text("No enrollment records found for your account.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 } else {
@@ -275,7 +275,7 @@ fun DashboardScreen(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
-                                Text("My Grades", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = NavyPrimary)
+                                Text("My Grades", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
                                 Spacer(modifier = Modifier.height(10.dp))
                                 studentEnrollments.forEach { enr ->
                                     val course = courses.find { it.code == enr.courseCode }
@@ -287,12 +287,12 @@ fun DashboardScreen(
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Column(modifier = Modifier.weight(1f)) {
-                                            Text(enr.courseCode, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                                            Text(course?.name ?: "", fontSize = 11.sp, color = Color.Gray, maxLines = 1)
+                                            Text(enr.courseCode, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
+                                            Text(course?.name ?: "", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                                         }
                                         GradeBadge(grade = enr.grade)
                                     }
-                                    HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
+                                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                                 }
                             }
                         }
@@ -304,7 +304,7 @@ fun DashboardScreen(
                             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                         ) {
                             Column(modifier = Modifier.padding(16.dp)) {
-                                Text("My Attendance", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = NavyPrimary)
+                                Text("My Attendance", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface)
                                 Spacer(modifier = Modifier.height(10.dp))
                                 studentEnrollments.forEach { enr ->
                                     val pct = enr.attendancePercentage
@@ -320,10 +320,10 @@ fun DashboardScreen(
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Text(enr.courseCode, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                                        Text(enr.courseCode, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurface)
                                         Text("$pct%", fontWeight = FontWeight.Bold, color = pctColor, fontSize = 13.sp)
                                     }
-                                    HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
+                                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                                 }
                             }
                         }
@@ -337,7 +337,7 @@ fun DashboardScreen(
                     text = "Courses Taught",
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = NavyPrimary
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 )
 
@@ -346,7 +346,7 @@ fun DashboardScreen(
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                     ) {
-                        Text("No courses currently assigned.", modifier = Modifier.padding(16.dp), color = Color.Gray)
+                        Text("No courses currently assigned.", modifier = Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -364,11 +364,11 @@ fun DashboardScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column {
-                                        Text(course.name, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = NavyPrimary)
-                                        Text("${course.code} • ${course.department} • ${course.credits} Credits", fontSize = 12.sp, color = Color.Gray)
+                                        Text(course.name, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface)
+                                        Text("${course.code} • ${course.department} • ${course.credits} Credits", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
                                     IconButton(onClick = onNavigateToStudents) {
-                                        Icon(Icons.Default.ArrowForward, contentDescription = "View Students")
+                                        Icon(Icons.Default.ArrowForward, contentDescription = "View Students", tint = MaterialTheme.colorScheme.primary)
                                     }
                                 }
                             }
@@ -383,7 +383,7 @@ fun DashboardScreen(
                     text = "Quick Administrative Actions",
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = NavyPrimary
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 )
 
@@ -396,8 +396,8 @@ fun DashboardScreen(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Text("Administrative Controls", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = NavyPrimary)
-                        Text("Manage institutional records, departments, course catalogs, and faculty assignments.", fontSize = 12.sp, color = Color.Gray)
+                        Text("Administrative Controls", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = MaterialTheme.colorScheme.onSurface)
+                        Text("Manage institutional records, departments, course catalogs, and faculty assignments.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -405,8 +405,7 @@ fun DashboardScreen(
                         ) {
                             Button(
                                 onClick = onNavigateToAdmin,
-                                modifier = Modifier.weight(1f),
-                                colors = ButtonDefaults.buttonColors(containerColor = TealAccent)
+                                modifier = Modifier.weight(1f)
                             ) {
                                 Icon(Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
@@ -470,12 +469,12 @@ fun StatCard(
                 text = value,
                 style = MaterialTheme.typography.headlineMedium.copy(
                     fontWeight = FontWeight.Bold,
-                    color = NavyPrimary
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             )
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray)
+                style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
             )
         }
     }

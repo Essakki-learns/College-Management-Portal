@@ -93,12 +93,12 @@ fun CoursesScreen(
                         text = "Courses Catalog",
                         style = MaterialTheme.typography.titleLarge.copy(
                             fontWeight = FontWeight.Bold,
-                            color = NavyPrimary
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     )
                     Text(
                         text = "${filteredCourses.size} courses found",
-                        style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray)
+                        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                 }
             }
@@ -211,27 +211,27 @@ fun CoursesScreen(
                                             text = course.name,
                                             style = MaterialTheme.typography.titleMedium.copy(
                                                 fontWeight = FontWeight.Bold,
-                                                color = NavyPrimary
+                                                color = MaterialTheme.colorScheme.onSurface
                                             )
                                         )
                                         Text(
                                             text = course.code,
                                             style = MaterialTheme.typography.bodySmall.copy(
                                                 fontWeight = FontWeight.SemiBold,
-                                                color = TealAccent
+                                                color = MaterialTheme.colorScheme.primary
                                             )
                                         )
                                     }
 
                                     Surface(
                                         shape = RoundedCornerShape(8.dp),
-                                        color = TealLightBg
+                                        color = MaterialTheme.colorScheme.primaryContainer
                                     ) {
                                         Text(
                                             text = "${course.credits} Credits",
                                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                                             style = MaterialTheme.typography.labelSmall.copy(
-                                                color = TealAccent,
+                                                color = MaterialTheme.colorScheme.onPrimaryContainer,
                                                 fontWeight = FontWeight.Bold
                                             )
                                         )
@@ -239,7 +239,7 @@ fun CoursesScreen(
                                 }
 
                                 Spacer(modifier = Modifier.height(8.dp))
-                                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
+                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                                 Spacer(modifier = Modifier.height(8.dp))
 
                                 Row(
@@ -250,11 +250,11 @@ fun CoursesScreen(
                                     Column {
                                         Text(
                                             text = "Department: ${course.department}",
-                                            style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray)
+                                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         )
                                         Text(
                                             text = "Faculty: ${assignedFaculty?.name ?: "Unassigned"}",
-                                            style = MaterialTheme.typography.bodySmall.copy(color = NavyPrimary)
+                                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurface)
                                         )
                                     }
 

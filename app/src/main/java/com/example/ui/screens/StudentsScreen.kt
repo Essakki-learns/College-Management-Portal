@@ -95,12 +95,12 @@ fun StudentsScreen(
                         text = "Students Directory",
                         style = MaterialTheme.typography.titleLarge.copy(
                             fontWeight = FontWeight.Bold,
-                            color = NavyPrimary
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     )
                     Text(
                         text = "${filteredStudents.size} enrolled students",
-                        style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray)
+                        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                     )
                 }
             }
@@ -210,14 +210,14 @@ fun StudentsScreen(
                                 ) {
                                     Surface(
                                         shape = CircleShape,
-                                        color = NavyPrimary.copy(alpha = 0.1f),
+                                        color = MaterialTheme.colorScheme.primaryContainer,
                                         modifier = Modifier.size(44.dp)
                                     ) {
                                         Box(contentAlignment = Alignment.Center) {
                                             Text(
                                                 text = student.name.firstOrNull()?.uppercase() ?: "S",
                                                 fontWeight = FontWeight.Bold,
-                                                color = NavyPrimary,
+                                                color = MaterialTheme.colorScheme.onPrimaryContainer,
                                                 fontSize = 18.sp
                                             )
                                         }
@@ -228,16 +228,16 @@ fun StudentsScreen(
                                             text = student.name,
                                             style = MaterialTheme.typography.titleMedium.copy(
                                                 fontWeight = FontWeight.Bold,
-                                                color = NavyPrimary
+                                                color = MaterialTheme.colorScheme.onSurface
                                             )
                                         )
                                         Text(
                                             text = "ID: ${student.studentId} • Year ${student.year}",
-                                            style = MaterialTheme.typography.bodySmall.copy(color = TealAccent, fontWeight = FontWeight.SemiBold)
+                                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
                                         )
                                         Text(
                                             text = "${student.department} • ${student.email}",
-                                            style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray)
+                                            style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                                         )
                                     }
                                 }
@@ -245,10 +245,10 @@ fun StudentsScreen(
                                 if (canManage) {
                                     Row {
                                         IconButton(onClick = { studentToGrade = student }) {
-                                            Icon(Icons.Default.Grade, contentDescription = "Grade Student", tint = TealAccent)
+                                            Icon(Icons.Default.Grade, contentDescription = "Grade Student", tint = MaterialTheme.colorScheme.primary)
                                         }
                                         IconButton(onClick = { studentToEdit = student }) {
-                                            Icon(Icons.Default.Edit, contentDescription = "Edit Student", tint = NavyPrimary)
+                                            Icon(Icons.Default.Edit, contentDescription = "Edit Student", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                         }
                                         IconButton(onClick = { collegeViewModel.deleteStudent(student) }) {
                                             Icon(Icons.Default.Delete, contentDescription = "Delete Student", tint = Color.Red.copy(alpha = 0.7f))
