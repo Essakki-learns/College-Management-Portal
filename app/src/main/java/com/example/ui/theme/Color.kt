@@ -1,0 +1,36 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+val NavyPrimary = Color(0xFF21005D)
+val NavyLight = Color(0xFF381E72)
+val TealAccent = Color(0xFF6750A4)
+val TealDark = Color(0xFF1D1B20)
+val TealLightBg = Color(0xFFEADDFF)
+val SurfaceLight = Color(0xFFFEF7FF)
+val CardBorder = Color(0xFFCAC4D0)
+val PurpleContainer = Color(0xFFE8DEF8)
+val PurpleFab = Color(0xFFD0BCFF)
+val PurpleFabText = Color(0xFF381E72)
+
+val RoleStudentBg = Color(0xFFDBEAFE)
+val RoleStudentText = Color(0xFF1E40AF)
+val RoleFacultyBg = Color(0xFFFEF3C7)
+val RoleFacultyText = Color(0xFF92400E)
+val RoleAdminBg = Color(0xFFFCE4EC)
+val RoleAdminText = Color(0xFF9A1F3E)
+val RoleTechBg = Color(0xFFE0E7FF)
+val RoleTechText = Color(0xFF3730A3)
+val RoleHodBg = Color(0xFFEDE9FE)
+val RoleHodText = Color(0xFF5B21B6)
+
+val GradeABg = Color(0xFFD1FAE5)
+val GradeAText = Color(0xFF065F46)
+val GradeBBg = Color(0xFFDBEAFE)
+val GradeBText = Color(0xFF1E40AF)
+val GradeCBg = Color(0xFFFEF3C7)
+val GradeCText = Color(0xFF92400E)
+val GradeDBg = Color(0xFFFEE2E2)
+val GradeDText = Color(0xFF991B1B)
+val GradeFBg = Color(0xFFF3F4F6)
+val GradeFText = Color(0xFF4B5563)
