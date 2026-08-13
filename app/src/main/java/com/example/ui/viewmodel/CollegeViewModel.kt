@@ -7,17 +7,7 @@ import com.example.data.repository.CollegeRepository
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
-enum class ThemeMode { SYSTEM, LIGHT, DARK }
-
 class CollegeViewModel(private val repository: CollegeRepository) : ViewModel() {
-
-    // Theme Mode State
-    private val _themeMode = MutableStateFlow(ThemeMode.SYSTEM)
-    val themeMode: StateFlow<ThemeMode> = _themeMode.asStateFlow()
-
-    fun setThemeMode(mode: ThemeMode) {
-        _themeMode.value = mode
-    }
 
     // Reactive StateFlows
     val departments: StateFlow<List<DepartmentEntity>> = repository.allDepartments

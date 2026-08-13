@@ -26,23 +26,11 @@ import com.example.ui.components.RoleBadge
 import com.example.ui.theme.NavyPrimary
 import com.example.ui.theme.TealAccent
 
-import androidx.compose.material.icons.filled.BrightnessAuto
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import com.example.ui.viewmodel.CollegeViewModel
-import com.example.ui.viewmodel.ThemeMode
-
 @Composable
 fun ProfileScreen(
     currentUser: UserEntity,
-    collegeViewModel: CollegeViewModel,
     onLogout: () -> Unit
 ) {
-    val currentThemeMode by collegeViewModel.themeMode.collectAsState()
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -67,14 +55,14 @@ fun ProfileScreen(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = NavyPrimary,
                     modifier = Modifier.size(80.dp)
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = currentUser.name.firstOrNull()?.uppercase() ?: "U",
                             style = MaterialTheme.typography.headlineLarge.copy(
-                                color = MaterialTheme.colorScheme.onPrimary,
+                                color = Color.White,
                                 fontWeight = FontWeight.Bold
                             )
                         )
@@ -87,79 +75,13 @@ fun ProfileScreen(
                     text = currentUser.name,
                     style = MaterialTheme.typography.headlineSmall.copy(
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = NavyPrimary
                     )
                 )
 
                 Spacer(modifier = Modifier.height(6.dp))
 
                 RoleBadge(role = currentUser.role)
-            }
-        }
-
-        // Theme Preference Card
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-        ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Palette,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = "App Theme & Appearance",
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    )
-                }
-
-                Text(
-                    text = "Choose your preferred display mode for CollegeMS Portal:",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    FilterChip(
-                        selected = currentThemeMode == ThemeMode.LIGHT,
-                        onClick = { collegeViewModel.setThemeMode(ThemeMode.LIGHT) },
-                        label = { Text("Light") },
-                        leadingIcon = { Icon(Icons.Default.LightMode, contentDescription = null, modifier = Modifier.size(18.dp)) },
-                        modifier = Modifier.weight(1f)
-                    )
-
-                    FilterChip(
-                        selected = currentThemeMode == ThemeMode.DARK,
-                        onClick = { collegeViewModel.setThemeMode(ThemeMode.DARK) },
-                        label = { Text("Dark") },
-                        leadingIcon = { Icon(Icons.Default.DarkMode, contentDescription = null, modifier = Modifier.size(18.dp)) },
-                        modifier = Modifier.weight(1f)
-                    )
-
-                    FilterChip(
-                        selected = currentThemeMode == ThemeMode.SYSTEM,
-                        onClick = { collegeViewModel.setThemeMode(ThemeMode.SYSTEM) },
-                        label = { Text("System") },
-                        leadingIcon = { Icon(Icons.Default.BrightnessAuto, contentDescription = null, modifier = Modifier.size(18.dp)) },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
             }
         }
 
@@ -178,22 +100,22 @@ fun ProfileScreen(
                     text = "Account Information",
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = NavyPrimary
                     )
                 )
 
                 ProfileItemRow(icon = Icons.Default.Person, label = "Username", value = currentUser.username)
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
 
                 ProfileItemRow(icon = Icons.Default.Email, label = "Email", value = currentUser.email)
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
 
                 ProfileItemRow(
                     icon = Icons.Default.AccountBalance,
                     label = "Department",
                     value = currentUser.department.ifBlank { "General / Unassigned" }
                 )
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
 
                 ProfileItemRow(icon = Icons.Default.Security, label = "Role Access", value = currentUser.role.uppercase())
             }
@@ -228,21 +150,21 @@ fun ProfileItemRow(
     ) {
         Surface(
             shape = RoundedCornerShape(8.dp),
-            color = MaterialTheme.colorScheme.primaryContainer,
+            color = TealAccent.copy(alpha = 0.1f),
             modifier = Modifier.size(36.dp)
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                tint = TealAccent,
                 modifier = Modifier
                     .padding(8.dp)
                     .fillMaxSize()
             )
         }
         Column {
-            Text(text = label, style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant))
-            Text(text = value, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface))
+            Text(text = label, style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray))
+            Text(text = value, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, color = NavyPrimary))
         }
     }
 }

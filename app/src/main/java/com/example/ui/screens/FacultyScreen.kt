@@ -91,12 +91,12 @@ fun FacultyScreen(
                         text = "Faculty Members",
                         style = MaterialTheme.typography.titleLarge.copy(
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = NavyPrimary
                         )
                     )
                     Text(
                         text = "${filteredFaculty.size} professors & instructors",
-                        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray)
                     )
                 }
             }
@@ -208,14 +208,14 @@ fun FacultyScreen(
                                     ) {
                                         Surface(
                                             shape = CircleShape,
-                                            color = MaterialTheme.colorScheme.primaryContainer,
+                                            color = TealAccent.copy(alpha = 0.15f),
                                             modifier = Modifier.size(44.dp)
                                         ) {
                                             Box(contentAlignment = Alignment.Center) {
                                                 Text(
                                                     text = faculty.name.firstOrNull()?.uppercase() ?: "F",
                                                     fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                                    color = TealAccent,
                                                     fontSize = 18.sp
                                                 )
                                             }
@@ -226,12 +226,12 @@ fun FacultyScreen(
                                                 text = faculty.name,
                                                 style = MaterialTheme.typography.titleMedium.copy(
                                                     fontWeight = FontWeight.Bold,
-                                                    color = MaterialTheme.colorScheme.onSurface
+                                                    color = NavyPrimary
                                                 )
                                             )
                                             Text(
                                                 text = "ID: ${faculty.facultyId} • ${faculty.department}",
-                                                style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray)
                                             )
                                         }
                                     }
@@ -239,7 +239,7 @@ fun FacultyScreen(
                                     if (canManage) {
                                         Row {
                                             IconButton(onClick = { facultyToEdit = faculty }) {
-                                                Icon(Icons.Default.Edit, contentDescription = "Edit Faculty", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                Icon(Icons.Default.Edit, contentDescription = "Edit Faculty", tint = NavyPrimary)
                                             }
                                             IconButton(onClick = { collegeViewModel.deleteFaculty(faculty) }) {
                                                 Icon(Icons.Default.Delete, contentDescription = "Delete Faculty", tint = Color.Red.copy(alpha = 0.7f))
@@ -250,7 +250,7 @@ fun FacultyScreen(
 
                                 if (faculty.coursesTaught.isNotBlank()) {
                                     Spacer(modifier = Modifier.height(10.dp))
-                                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                                    HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f))
                                     Spacer(modifier = Modifier.height(8.dp))
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
@@ -259,14 +259,14 @@ fun FacultyScreen(
                                         Icon(
                                             imageVector = Icons.Default.Book,
                                             contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.primary,
+                                            tint = TealAccent,
                                             modifier = Modifier.size(16.dp)
                                         )
                                         Text(
                                             text = "Assigned Courses: ${faculty.coursesTaught}",
                                             style = MaterialTheme.typography.bodySmall.copy(
                                                 fontWeight = FontWeight.Medium,
-                                                color = MaterialTheme.colorScheme.onSurface
+                                                color = NavyPrimary
                                             )
                                         )
                                     }

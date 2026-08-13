@@ -12,39 +12,38 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF6750A4),
+    primary = TealAccent,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFEADDFF),
-    onPrimaryContainer = Color(0xFF21005D),
-    secondary = Color(0xFF625B71),
-    onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE8DEF8),
-    onSecondaryContainer = Color(0xFF1D192B),
-    background = Color(0xFFFEF7FF),
-    onBackground = Color(0xFF1D1B20),
-    surface = Color(0xFFFFFFFF),
-    onSurface = Color(0xFF1D1B20),
+    primaryContainer = TealLightBg,
+    onPrimaryContainer = NavyPrimary,
+    secondary = PurpleContainer,
+    onSecondary = TealDark,
+    secondaryContainer = PurpleContainer,
+    onSecondaryContainer = NavyPrimary,
+    tertiary = NavyLight,
+    background = SurfaceLight,
+    onBackground = TealDark,
+    surface = Color.White,
+    onSurface = TealDark,
     surfaceVariant = Color(0xFFF3EDF7),
     onSurfaceVariant = Color(0xFF49454F),
-    outline = Color(0xFFCAC4D0)
+    outline = CardBorder
 )
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFFD0BCFF),
-    onPrimary = Color(0xFF381E72),
-    primaryContainer = Color(0xFF4F378B),
-    onPrimaryContainer = Color(0xFFEADDFF),
-    secondary = Color(0xFFCCC2DC),
-    onSecondary = Color(0xFF332D41),
-    secondaryContainer = Color(0xFF4A4458),
-    onSecondaryContainer = Color(0xFFE8DEF8),
-    background = Color(0xFF141218),
-    onBackground = Color(0xFFE6E0E9),
-    surface = Color(0xFF211F26),
-    onSurface = Color(0xFFE6E0E9),
-    surfaceVariant = Color(0xFF36343B),
-    onSurfaceVariant = Color(0xFFCAC4D0),
-    outline = Color(0xFF49454F)
+    primary = PurpleFab,
+    onPrimary = PurpleFabText,
+    primaryContainer = NavyLight,
+    onPrimaryContainer = Color.White,
+    secondary = PurpleContainer,
+    onSecondary = NavyPrimary,
+    background = NavyPrimary,
+    onBackground = Color.White,
+    surface = NavyLight,
+    onSurface = Color.White,
+    surfaceVariant = NavyPrimary,
+    onSurfaceVariant = Color(0xFFE8DEF8),
+    outline = CardBorder
 )
 
 @Composable

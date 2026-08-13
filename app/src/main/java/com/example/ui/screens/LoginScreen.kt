@@ -132,12 +132,12 @@ fun LoginScreen(
                         text = "Sign In",
                         style = MaterialTheme.typography.headlineSmall.copy(
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = NavyPrimary
                         )
                     )
                     Text(
                         text = "Enter your credentials to access your account",
-                        style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                        style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray),
                         modifier = Modifier.padding(bottom = 20.dp)
                     )
 

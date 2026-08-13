@@ -102,12 +102,12 @@ fun AdminScreen(
                     text = "Administration Panel",
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = NavyPrimary
                     )
                 )
                 Text(
                     text = "Institution configuration & records management",
-                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray)
                 )
             }
         }
@@ -411,17 +411,17 @@ fun SystemStatBox(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(10.dp),
-        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+        color = TealAccent.copy(alpha = 0.08f)
     ) {
         Row(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
+            Icon(icon, contentDescription = null, tint = TealAccent, modifier = Modifier.size(28.dp))
             Column {
-                Text(value, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = MaterialTheme.colorScheme.onSurface)
-                Text(title, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(value, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = NavyPrimary)
+                Text(title, fontSize = 11.sp, color = Color.Gray)
             }
         }
     }

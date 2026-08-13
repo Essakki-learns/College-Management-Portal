@@ -16,11 +16,9 @@ import com.example.ui.screens.LoginScreen
 import com.example.ui.screens.MainAppScreen
 import com.example.ui.screens.RegisterScreen
 import com.example.ui.theme.CollegePortalTheme
-import androidx.compose.foundation.isSystemInDarkTheme
 import com.example.ui.viewmodel.AuthState
 import com.example.ui.viewmodel.AuthViewModel
 import com.example.ui.viewmodel.CollegeViewModel
-import com.example.ui.viewmodel.ThemeMode
 import com.example.ui.viewmodel.ViewModelFactory
 
 class MainActivity : ComponentActivity() {
@@ -33,21 +31,13 @@ class MainActivity : ComponentActivity() {
         val factory = ViewModelFactory(repository)
 
         setContent {
-            val collegeViewModel: CollegeViewModel = viewModel(factory = factory)
-            val themeMode by collegeViewModel.themeMode.collectAsState()
-            val systemInDark = isSystemInDarkTheme()
-            val useDarkTheme = when (themeMode) {
-                ThemeMode.LIGHT -> false
-                ThemeMode.DARK -> true
-                ThemeMode.SYSTEM -> systemInDark
-            }
-
-            CollegePortalTheme(darkTheme = useDarkTheme) {
+            CollegePortalTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
                     val authViewModel: AuthViewModel = viewModel(factory = factory)
+                    val collegeViewModel: CollegeViewModel = viewModel(factory = factory)
 
                     val authState by authViewModel.authState.collectAsState()
                     var showRegisterScreen by remember { mutableStateOf(false) }

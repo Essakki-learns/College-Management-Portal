@@ -15,7 +15,6 @@ import com.example.ui.components.RoleBadge
 import com.example.ui.theme.NavyPrimary
 import com.example.ui.theme.TealAccent
 import com.example.ui.viewmodel.CollegeViewModel
-import com.example.ui.viewmodel.ThemeMode
 
 enum class NavigationDestination(val label: String, val icon: ImageVector) {
     Dashboard("Dashboard", Icons.Default.Dashboard),
@@ -34,7 +33,6 @@ fun MainAppScreen(
     onLogout: () -> Unit
 ) {
     var currentScreen by remember { mutableStateOf(NavigationDestination.Dashboard) }
-    val themeMode by collegeViewModel.themeMode.collectAsState()
 
     val role = currentUser.role.lowercase()
     val showAdminTab = role == "admin" || role == "hod" || role == "technician"
@@ -60,44 +58,23 @@ fun MainAppScreen(
                         Text(
                             text = currentScreen.label,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
                         )
                     }
                 },
                 actions = {
-                    IconButton(
-                        onClick = {
-                            val nextMode = when (themeMode) {
-                                ThemeMode.LIGHT -> ThemeMode.DARK
-                                ThemeMode.DARK -> ThemeMode.SYSTEM
-                                ThemeMode.SYSTEM -> ThemeMode.LIGHT
-                            }
-                            collegeViewModel.setThemeMode(nextMode)
-                        }
-                    ) {
-                        val (icon, label) = when (themeMode) {
-                            ThemeMode.LIGHT -> Icons.Default.LightMode to "Light Mode"
-                            ThemeMode.DARK -> Icons.Default.DarkMode to "Dark Mode"
-                            ThemeMode.SYSTEM -> Icons.Default.BrightnessAuto to "System Theme"
-                        }
-                        Icon(
-                            imageVector = icon,
-                            contentDescription = label,
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    RoleBadge(role = currentUser.role, modifier = Modifier.padding(end = 8.dp))
+                    RoleBadge(role = currentUser.role, modifier = Modifier.padding(end = 12.dp))
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
-                    titleContentColor = MaterialTheme.colorScheme.onSurface
+                    titleContentColor = NavyPrimary
                 )
             )
         },
         bottomBar = {
             NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                containerColor = Color(0xFFF3EDF7),
+                contentColor = Color(0xFF1D192B),
                 modifier = Modifier.windowInsetsPadding(WindowInsets.navigationBars)
             ) {
                 navItems.forEach { item ->
@@ -108,11 +85,11 @@ fun MainAppScreen(
                         icon = { Icon(item.icon, contentDescription = item.label) },
                         label = { Text(item.label, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
                         colors = NavigationBarItemDefaults.colors(
-                            selectedIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                            indicatorColor = MaterialTheme.colorScheme.secondaryContainer,
-                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            selectedIconColor = Color(0xFF1D192B),
+                            selectedTextColor = Color(0xFF1D192B),
+                            indicatorColor = Color(0xFFE8DEF8),
+                            unselectedIconColor = Color(0xFF49454F),
+                            unselectedTextColor = Color(0xFF49454F)
                         )
                     )
                 }
@@ -151,7 +128,6 @@ fun MainAppScreen(
                 )
                 NavigationDestination.Profile -> ProfileScreen(
                     currentUser = currentUser,
-                    collegeViewModel = collegeViewModel,
                     onLogout = onLogout
                 )
             }

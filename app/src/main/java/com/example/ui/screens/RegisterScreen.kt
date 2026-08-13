@@ -85,12 +85,12 @@ fun RegisterScreen(
                     text = "Create Account",
                     style = MaterialTheme.typography.headlineSmall.copy(
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = NavyPrimary
                     )
                 )
                 Text(
                     text = "Join the College Portal community",
-                    style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                    style = MaterialTheme.typography.bodySmall.copy(color = Color.Gray),
                     modifier = Modifier.padding(bottom = 20.dp)
                 )
 
